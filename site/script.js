@@ -19,6 +19,30 @@ function link(c){
   if(!C.formEntryId)return C.formUrl;
   const u=new URL(C.formUrl);u.searchParams.set('usp','pp_url');u.searchParams.set('entry.'+C.formEntryId,label(c));return u.href;
 }
+function embedUrl(c,embed){
+  const u=new URL(C.formUrl);u.search='';if(embed)u.searchParams.set('embedded','true');
+  if(C.formEntryId){u.searchParams.set('usp','pp_url');u.searchParams.set('entry.'+C.formEntryId,label(c))}
+  return u.href;
+}
+function voteBtn(c,s,href){
+  const ok=s.k==='open'&&href;
+  const b=el('button',{type:'button',class:'btn'+(ok?'':' off')},s.k==='open'?'BÌNH CHỌN':s.k==='upcoming'?'Chưa mở bình chọn':'Đã đóng bình chọn');
+  if(ok)b.addEventListener('click',()=>openVote(c));else b.disabled=true;
+  return b;
+}
+function openVote(c){
+  const close=()=>{m.remove();document.removeEventListener('keydown',esc)};
+  const esc=e=>{if(e.key==='Escape')close()};
+  const fr=el('iframe',{src:embedUrl(c,true),title:'Biểu mẫu bình chọn',loading:'lazy'});
+  const m=el('div',{class:'modal',role:'dialog','aria-modal':'true'},
+    el('div',{class:'mbox'},
+      el('div',{class:'mbar'},el('b',{},'Bình chọn cho '+c.name),el('button',{type:'button',class:'x','aria-label':'Đóng'},'✕')),
+      fr,
+      el('p',{class:'mfoot'},'Không hiển thị hoặc cần đăng nhập? ',el('a',{href:embedUrl(c,false),target:'_blank',rel:'noopener'},'Mở biểu mẫu ở tab mới'))));
+  m.querySelector('.x').addEventListener('click',close);
+  m.addEventListener('click',e=>{if(e.target===m)close()});
+  document.addEventListener('keydown',esc);document.body.append(m);
+}
 function render(){
   const s=status();st=s.k;
   const b=$('#badge');b.textContent=s.l;b.className='badge '+s.k;
@@ -33,7 +57,7 @@ function render(){
     const href=link(c),v=votes[label(c)];
     g.append(el('article',{class:'card'},ph,el('div',{class:'cb'},el('h3',{},c.name),el('p',{class:'cls'},c.className||''),el('p',{class:'bio'},c.bio||''),
       v!=null?el('div',{class:'n'},v.toLocaleString('vi-VN'),el('small',{},' lượt bình chọn')):'',
-      el('a',{class:'btn'+(s.k==='open'&&href?'':' off'),href:href||'#',target:'_blank',rel:'noopener'},s.k==='open'?'BÌNH CHỌN':s.k==='upcoming'?'Chưa mở bình chọn':'Đã đóng bình chọn'))));
+      voteBtn(c,s,href))));
   });
   const r=$('#rank');r.replaceChildren();
   [...C.contestants].sort((x,y)=>(votes[label(y)]||0)-(votes[label(x)]||0)||num(x,y)).forEach((c,i)=>
