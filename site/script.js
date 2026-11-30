@@ -62,6 +62,7 @@ async function loadVotes(){
   $('#q').addEventListener('input',e=>{q=e.target.value;render()});
   try{C=await (await fetch('config.json',{cache:'no-store'})).json()}catch{}
   loaded=true;
+  const im=$('#logoimg');im.onload=()=>{im.hidden=false;$('#logotxt').hidden=true};im.src=C.logo||'logo.png';
   try{const r=await fetch(location.href,{method:'HEAD',cache:'no-store'});const d=r.headers.get('date');if(d)offset=new Date(d)-Date.now()}catch{}
   render();loadVotes();setInterval(loadVotes,60000);setInterval(tick,1000);
 })();
