@@ -4,7 +4,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
 a{color:inherit}:focus-visible{outline:2px solid var(--goldtx);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 5vw}
 .hero{text-align:center;padding:7vh 5vw 6vh;background:linear-gradient(#fff,var(--bg));border-bottom:1px solid var(--line)}
-.logo{font:700 clamp(46px,12vw,128px)/.95 var(--serif);letter-spacing:.08em;margin:0;color:var(--moss);animation:in 1s ease both}
+.logo{font:700 clamp(34px,8vw,104px)/1.05 var(--serif);letter-spacing:.06em;margin:0;overflow-wrap:anywhere;color:var(--moss);animation:in 1s ease both}
+.logo img[hidden],.logo span[hidden]{display:none}
 .logo img{display:block;margin:0 auto;max-width:min(360px,70vw);max-height:200px;width:auto;height:auto}
 .sub{font:italic 500 clamp(18px,3vw,26px) var(--serif);color:var(--goldtx);margin:.5em 0 0}
 .lead{max-width:56ch;margin:18px auto;opacity:.9}
