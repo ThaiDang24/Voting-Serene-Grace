@@ -3,7 +3,7 @@ const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k===
 const fmt=ms=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'}).format(new Date(ms));
 let C={contestants:[]},votes={},offset=0,q='',st='',loaded=false,updated=0;
 const now=()=>Date.now()+offset;
-const label=c=>`${c.number} - ${c.name}`;
+const label=c=>c.name;
 const num=(a,b)=>String(a.number).localeCompare(String(b.number),'vi',{numeric:true});
 
 function status(){
