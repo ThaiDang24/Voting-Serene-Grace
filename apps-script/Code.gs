@@ -7,7 +7,7 @@
 const START = new Date('2026-12-08T08:00:00+07:00'); // phải KHỚP với site/config.json
 const END   = new Date('2026-12-11T22:00:00+07:00');
 const CONTESTANTS = [ // [Số báo danh, Họ tên] – tối đa 10, phải KHỚP với site/config.json
-  // ['01', 'Nguyễn Thị A'],
+  // ['01', 'Trương Tuyết Mai'],
 ];
 const RESULT_SHEET = 'Kết quả';
 const OK = 'Hợp lệ';
