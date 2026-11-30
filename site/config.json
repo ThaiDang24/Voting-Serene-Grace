@@ -4,5 +4,20 @@
   "formUrl": "DÁN_LINK_GOOGLE_FORM_VÀO_ĐÂY",
   "formEntryId": "",
   "resultsCsvUrl": "",
-  "contestants": []
+  "contestants": [
+    {
+      "number": "01",
+      "name": "Trương Tuyết Mai",
+      "className": "TAKT15B",
+      "bio": "lêu lêu",
+      "photo": "photos/01.jpg"
+    },
+    {
+      "number": "02",
+      "name": "Nguyễn Văn Nam Khánh",
+      "className": "TAKT16A",
+      "bio": "lêu lêu",
+      "photo": "photos/02.jpg"
+    }
+  ]
 }
